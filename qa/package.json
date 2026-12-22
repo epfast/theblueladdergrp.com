@@ -1,0 +1,13 @@
+{
+  "name": "site-qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "playwright test --project=desktop --project=iphone",
+    "before": "playwright test --project=desktop-visual --project=mobile-visual --update-snapshots=all",
+    "after": "playwright test --project=desktop-visual --project=mobile-visual"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
