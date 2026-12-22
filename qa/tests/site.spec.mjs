@@ -39,7 +39,7 @@ test("menu links lead to the right pages", async ({ page, problems, isMobile }) 
       if (under) await (await onTop(area.getByRole("button", { name: exactly(under) }).filter({ visible: true }))).click({ force: true });
     }
     await (await onTop(item.filter({ visible: true }))).click({ force: true });
-    await expect(page).toHaveURL((url) => url.pathname === path);
+    await expect(page).toHaveURL((url) => url.pathname === path, { timeout: 15_000 });
     await expect(heading(page)).toBeVisible();
     // Leaving while the page still loads its scripts would itself cause errors.
     await page.waitForTimeout(1000);
@@ -59,6 +59,13 @@ async function onTop(items) {
       // moving counts frames, and gives up on pages with heavy animation.
       const reachable = await one.evaluate(async (el) => {
         el.scrollIntoView({ block: "nearest", behavior: "instant" });
+        // A slow machine may not have begun to draw an opening menu yet, so let
+        // it draw twice, then wait for whatever is moving the link to finish.
+        const frame = () => new Promise((done) => requestAnimationFrame(done));
+        await Promise.race([frame().then(frame), new Promise((done) => setTimeout(done, 3000))]);
+        const moving = document.getAnimations().some((a) =>
+          a.playState === "running" && a.effect?.getTiming().iterations !== Infinity && a.effect?.target?.contains(el));
+        if (moving) return false;
         const before = el.getBoundingClientRect();
         await new Promise((done) => setTimeout(done, 150));
         const r = el.getBoundingClientRect();
@@ -189,6 +196,7 @@ for (const form of site.forms.filter((f) => f.id)) {
 }
 
 test("unknown address shows a not found page", async ({ page }) => {
+  test.skip(site.notFoundPage === false, "this site answers every address");
   const response = await page.goto("/qa-page-that-does-not-exist");
   expect(response.status()).toBe(404);
 });

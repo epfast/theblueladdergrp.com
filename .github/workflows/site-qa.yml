@@ -15,10 +15,12 @@ permissions:
 concurrency:
   group: site-qa-${{ github.event.deployment.id || github.run_id }}
 
+# While Vercel keeps previews behind its login and no bypass secret is stored, set the
+# repository variable CHECK_PREVIEWS to "off". Previews then show as skipped, not passed.
 jobs:
   works:
     name: Site works
-    if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && (vars.CHECK_PREVIEWS != 'off' || !startsWith(github.event.deployment.environment, 'Preview')))
     runs-on: ubuntu-latest
     # Comes with the browsers installed. Must match the version in qa/package.json.
     container: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
@@ -48,7 +50,7 @@ jobs:
 
   looks:
     name: Looks the same as live
-    if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Preview')
+    if: vars.CHECK_PREVIEWS != 'off' && github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Preview')
     runs-on: ubuntu-latest
     # Comes with the browsers installed. Must match the version in qa/package.json.
     container: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
