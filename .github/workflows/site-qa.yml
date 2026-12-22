@@ -20,6 +20,8 @@ jobs:
     name: Site works
     if: github.event_name != 'deployment_status' || github.event.deployment_status.state == 'success'
     runs-on: ubuntu-latest
+    # Comes with the browsers installed. Must match the version in qa/package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     timeout-minutes: 15
     defaults:
       run:
@@ -36,7 +38,6 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx playwright install --with-deps --only-shell chromium webkit
       - run: npm run check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
@@ -49,6 +50,8 @@ jobs:
     name: Looks the same as live
     if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Preview')
     runs-on: ubuntu-latest
+    # Comes with the browsers installed. Must match the version in qa/package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
     timeout-minutes: 15
     defaults:
       run:
@@ -59,7 +62,6 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx playwright install --with-deps --only-shell chromium
       - name: Capture the live site (before)
         run: npm run before
         env:

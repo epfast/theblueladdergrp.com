@@ -15,6 +15,11 @@
       "groupName": "small updates"
     },
     {
+      "description": "The browser checks and the image they run in must match",
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "Playwright"
+    },
+    {
       "description": "Next.js and React move together",
       "matchPackageNames": ["next", "eslint-config-next", "react", "react-dom", "@types/react", "@types/react-dom"],
       "groupName": "Next.js and React"
