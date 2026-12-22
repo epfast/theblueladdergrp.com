@@ -66,7 +66,7 @@ export const test = base.extend({
 });
 
 // Scrolls to the bottom and back so that lazy images load and sections that
-// fade in on scroll have appeared.
+// fade in on scroll have appeared, then waits for every photo to arrive.
 export async function settle(page) {
   await page.evaluate(async () => {
     const step = window.innerHeight / 2;
@@ -77,5 +77,40 @@ export async function settle(page) {
     window.scrollTo({ top: 0, behavior: "instant" });
     await document.fonts.ready;
   });
+  await photosLoaded(page);
   await page.waitForTimeout(1500);
+}
+
+// A picture taken before a photo has arrived would look like a change to the
+// site. Photos still missing after 20 seconds fail the test, so that it is tried
+// again. Broken photos count as arrived: they look the same every time.
+async function photosLoaded(page) {
+  const late = await page.evaluate(async () => {
+    const waiting = new Set();
+    const arrive = (img, name) => {
+      waiting.add(name);
+      const done = () => waiting.delete(name);
+      return img.decode().then(done, () => {
+        if (img.complete) return done();
+        return new Promise((r) => ["load", "error"].forEach((e) => img.addEventListener(e, r, { once: true }))).then(done);
+      });
+    };
+    const all = [];
+    for (const img of document.images) {
+      img.loading = "eager";
+      const shown = img.getClientRects().length > 0;
+      if (shown && (img.currentSrc || img.src)) all.push(arrive(img, img.currentSrc || img.src));
+    }
+    for (const el of document.querySelectorAll("body, body *")) {
+      for (const [, url] of getComputedStyle(el).backgroundImage.matchAll(/url\("([^"]+)"\)/g)) {
+        if (url.startsWith("data:") || !el.getClientRects().length) continue;
+        const img = new Image();
+        img.src = url;
+        all.push(arrive(img, url));
+      }
+    }
+    await Promise.race([Promise.all(all), new Promise((r) => setTimeout(r, 20_000))]);
+    return [...waiting];
+  });
+  expect(late, "photos still loading").toEqual([]);
 }
