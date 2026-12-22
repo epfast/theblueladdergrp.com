@@ -1,0 +1,83 @@
+name: Site QA
+
+on:
+  # Vercel reports here each time a preview or the live site finishes deploying.
+  deployment_status:
+  # Weekly check of the live site, on Monday morning. GitHub emails whoever last
+  # edited this line when it fails.
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-qa-${{ github.event.deployment.id || github.run_id }}
+
+# While Vercel keeps previews behind its login and no bypass secret is stored, set the
+# repository variable CHECK_PREVIEWS to "off". Previews then show as skipped, not passed.
+jobs:
+  works:
+    name: Site works
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && (vars.CHECK_PREVIEWS != 'off' || !startsWith(github.event.deployment.environment, 'Preview')))
+    runs-on: ubuntu-latest
+    # Comes with the browsers installed. Must match the version in qa/package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: qa
+    env:
+      # Empty means the live site.
+      BASE_URL: ${{ startsWith(github.event.deployment.environment, 'Preview') && github.event.deployment_status.environment_url || '' }}
+      # Only needed when Vercel protects the site's previews.
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      LIVE_CHECK: ${{ !startsWith(github.event.deployment.environment, 'Preview') && '1' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: report-works
+          path: qa/report
+          retention-days: 14
+
+  looks:
+    name: Looks the same as live
+    if: vars.CHECK_PREVIEWS != 'off' && github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Preview')
+    runs-on: ubuntu-latest
+    # Comes with the browsers installed. Must match the version in qa/package.json.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble@sha256:6e51ecafc37cbc4a35e851b5610767561f89e7f0de7d2e91032b74a24f854199
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: qa
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Capture the live site (before)
+        run: npm run before
+        env:
+          REPORT_DIR: report-before
+      - name: Compare the preview with it (after)
+        run: npm run after
+        env:
+          BASE_URL: ${{ github.event.deployment_status.environment_url }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: report-looks
+          path: |
+            qa/report
+            qa/screenshots
+          retention-days: 14
