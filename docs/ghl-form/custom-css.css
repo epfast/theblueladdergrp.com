@@ -1,0 +1,9 @@
+/* Styles & Options > Advanced > Custom CSS. Stays loaded after submit, so the thank-you styling lives here. */
+:root { color-scheme: light; }
+html, body, #_builder-form { background: transparent !important; }
+#_builder-form .hl_form-builder--main--thanks-no-padding { padding: 0 !important; margin: 0 !important; }
+/* GHL sets the "submit message" background inline on the innermost div, so clear every level. */
+#_builder-form .thank-you-message, #_builder-form .thank-you-message * { background: transparent !important; font-family: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, sans-serif !important; color: #212121 !important; font-size: 16px !important; font-weight: 400 !important; line-height: 1.5 !important; text-align: left !important; }
+#_builder-form .thank-you-message { width: 100% !important; max-width: none !important; padding: 0 !important; margin: 0 !important; }
+#_builder-form .thank-you-message h2, #_builder-form .thank-you-message h2 * { color: #1b4d21 !important; font-size: 22px !important; font-weight: 600 !important; line-height: 1.3 !important; margin: 0 0 8px !important; }
+#_builder-form .thank-you-message a, #_builder-form .thank-you-message a * { color: #1b4d21 !important; text-decoration: underline !important; text-underline-offset: 4px; }

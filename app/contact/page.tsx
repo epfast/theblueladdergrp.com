@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import ContactForm from "@/components/ui/contact-form"
+import { LeadForm } from "@/components/lead-form"
 import { Mail, Phone, Clock, Linkedin } from 'lucide-react'
 import type { Metadata } from 'next'
 
@@ -25,7 +25,14 @@ export default function Contact() {
       <section className="container">
         <div className="grid lg:grid-cols-2 gap-12 max-w-[1200px] mx-auto">
           {/* Form */}
-          <ContactForm />
+          <Card>
+            <CardHeader>
+              <CardTitle>Send Us a Message</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LeadForm />
+            </CardContent>
+          </Card>
 
           {/* Contact Info */}
           <div className="space-y-8">
