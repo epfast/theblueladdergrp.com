@@ -6,6 +6,9 @@ export { expect, site };
 // Visitor tracking is switched off so that checks never show up as visits.
 const tracking = /googletagmanager|google-analytics|doubleclick|facebook\.|clarity\.ms|hotjar|\/_vercel\/(insights|speed-insights)/;
 
+// Google Maps says this when a visitor leaves before the map has loaded.
+const leftEarly = /Could not load "\w+"\./;
+
 export const isFormUrl = (url) =>
   site.formHosts.includes(url.origin) && /^\/widget\/(form|survey)\//.test(url.pathname);
 
@@ -48,7 +51,7 @@ export const test = base.extend({
     const problems = [];
     const own = new URL(baseURL).host;
     const add = (text) => {
-      if (!site.knownProblems.some((known) => known.test(text))) problems.push(text);
+      if (!leftEarly.test(text) && !site.knownProblems.some((known) => known.test(text))) problems.push(text);
     };
     page.on("pageerror", (e) => add(`script error: ${e.message}`));
     page.on("console", (m) => {
