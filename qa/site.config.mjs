@@ -30,7 +30,7 @@ export default {
   // Pages that must have a form. With an id, it must be that embedded
   // GoHighLevel form; without one, a built-in form is accepted as well.
   forms: [
-    { path: "/contact" },
+    { path: "/contact", id: "PeEO6YvrwUSktwrmCFTZ" },
   ],
   formHosts: [
     "https://hub.lumierepixel.com",
