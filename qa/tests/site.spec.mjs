@@ -36,9 +36,9 @@ test("menu links lead to the right pages", async ({ page, problems, isMobile }) 
       await openMenu(page);
       item = area.locator(`a[href="${path}"]`).or(area.getByRole("button", { name }));
       expect(problems, "after opening the menu").toEqual([]);
-      if (under) await area.getByRole("button", { name: exactly(under) }).filter({ visible: true }).last().click();
+      if (under) await (await onTop(area.getByRole("button", { name: exactly(under) }).filter({ visible: true }))).click({ force: true });
     }
-    await (await onTop(item.filter({ visible: true }))).click();
+    await (await onTop(item.filter({ visible: true }))).click({ force: true });
     await expect(page).toHaveURL((url) => url.pathname === path);
     await expect(heading(page)).toBeVisible();
     // Leaving while the page still loads its scripts would itself cause errors.
@@ -55,15 +55,20 @@ async function onTop(items) {
   let found;
   await expect(async () => {
     for (const one of (await items.all()).reverse()) {
-      await one.scrollIntoViewIfNeeded({ timeout: 1000 });
-      const reachable = await one.evaluate((el) => {
+      // Done by hand because Playwright's own check that a link has stopped
+      // moving counts frames, and gives up on pages with heavy animation.
+      const reachable = await one.evaluate(async (el) => {
+        el.scrollIntoView({ block: "nearest", behavior: "instant" });
+        const before = el.getBoundingClientRect();
+        await new Promise((done) => setTimeout(done, 150));
         const r = el.getBoundingClientRect();
+        if (r.x !== before.x || r.y !== before.y) return false;
         return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
       });
       if (reachable) return void (found = one);
     }
     throw new Error("the menu link cannot be tapped");
-  }).toPass({ timeout: 8000 });
+  }).toPass({ timeout: 20_000 });
   return found;
 }
 
@@ -72,7 +77,7 @@ async function openMenu(page) {
   const button = site.menuButton
     ? page.locator(site.menuButton)
     : area.getByRole("button", { name: /menu|navigation/i }).or(area.locator("summary"));
-  await button.filter({ visible: true }).first().click();
+  await (await onTop(button.filter({ visible: true }))).click({ force: true });
   await page.waitForTimeout(500);
 }
 
