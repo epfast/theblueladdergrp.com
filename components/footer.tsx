@@ -68,14 +68,14 @@ export function Footer() {
             <p className="text-sm opacity-60">
               © {new Date().getFullYear()} The Blue Ladder Group. All rights reserved.
             </p>
-            {/* <nav className="flex gap-6">
-              <Link href="/privacy" className="text-sm opacity-60 hover:opacity-100 hover:text-[#8DC63F] transition-colors">
+            <nav className="flex gap-6">
+              <Link href="/privacy-policy" className="text-sm opacity-60 hover:opacity-100 hover:text-[#8DC63F] transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="/terms" className="text-sm opacity-60 hover:opacity-100 hover:text-[#8DC63F] transition-colors">
+              <Link href="/terms-of-service" className="text-sm opacity-60 hover:opacity-100 hover:text-[#8DC63F] transition-colors">
                 Terms of Service
               </Link>
-            </nav> */}
+            </nav>
           </div>
         </div>
       </div>

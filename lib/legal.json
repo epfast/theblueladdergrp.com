@@ -1,0 +1,294 @@
+{
+  "effectiveDate": "December 23, 2026",
+  "privacy": {
+    "title": "Privacy Policy",
+    "path": "/privacy-policy",
+    "description": "How The Blue Ladder Group collects, uses, and protects your information, including text messaging data.",
+    "notice": {
+      "heading": "Important Notice Regarding Text Messaging Data",
+      "text": "The Blue Ladder Group does not share customer SMS opt-in information—including phone numbers and consent records—with any affiliates or third parties for marketing, promotional, or any other purposes unrelated to providing our direct services. All text messaging originator opt-in data is kept strictly confidential."
+    },
+    "intro": [
+      "The Blue Ladder Group (\"we,\" \"us,\" or \"our\") respects your privacy. This Privacy Policy explains how we collect, use, and protect information when you visit [www.theblueladdergrp.com](/) (the \"Site\") or use our services."
+    ],
+    "sections": [
+      {
+        "id": "information-we-collect",
+        "heading": "1. Information We Collect",
+        "blocks": [
+          "**Information You Provide Directly:**",
+          {
+            "list": [
+              "Contact details such as your name, email address, phone number, and service or mailing address when you submit a form, request a quote, or book an appointment.",
+              "Records of your inquiries, appointment details, service preferences, and customer support communications.",
+              "Communication preferences and opt-in records (including timestamps for SMS or email consent)."
+            ]
+          },
+          "**Information Collected Automatically:**",
+          {
+            "list": [
+              "Technical and usage data, including your IP address, browser type, operating system, device identifiers, referring URLs, pages viewed, and timestamps.",
+              "Data collected through cookies, tags, and similar analytics technologies."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "how-we-use-your-information",
+        "heading": "2. How We Use Your Information",
+        "blocks": [
+          "We use the information we collect to:",
+          {
+            "list": [
+              "Respond to inquiries, provide quotes, schedule appointments, and deliver our services.",
+              "Send service updates, appointment reminders, and—where you have opted in—promotional communications.",
+              "Operate, maintain, and improve our Site's performance and user experience.",
+              "Protect against spam, fraud, unauthorized access, and security threats.",
+              "Maintain records of your communication preferences and comply with legal obligations."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sms-messaging-compliance",
+        "heading": "3. SMS Messaging & Compliance",
+        "blocks": [
+          "By opting into our SMS messaging program, you agree to receive text messages from The Blue Ladder Group related to your inquiries, appointments, customer support, and requested updates.",
+          {
+            "list": [
+              "**Opt-In & Consent:** You will only receive SMS messages if you have explicitly opted in. We maintain timestamped records of opt-in consent and follow the Telephone Consumer Protection Act (TCPA) and applicable messaging regulations.",
+              "**Opt-Out:** You may cancel SMS messages at any time by replying **STOP**. You will receive one final confirmation message, and no further messages will be sent unless you opt back in.",
+              "**Help & Support:** Reply **HELP** for assistance, or contact us at [Faith@TheBlueLadderGrp.com](mailto:Faith@TheBlueLadderGrp.com) or [(408) 728-2287](tel:+14087282287) during regular business hours.",
+              "**Frequency & Rates:** Message frequency varies based on your interactions with us. Standard message and data rates may apply. Carriers are not liable for delayed or undelivered messages. Supported carriers include AT&T, Verizon, T-Mobile, and most regional US carriers.",
+              "**SMS Data Protection:** No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Information sharing with subcontractors in support services (such as customer service or SMS delivery aggregators) is permitted solely to deliver the messages you consented to receive. All other categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "how-we-share-information",
+        "heading": "4. How We Share Information",
+        "blocks": [
+          "We do not sell, rent, or trade your personal information. We share information only in the following limited circumstances:",
+          {
+            "list": [
+              "**Service Providers:** Trusted third-party vendors who help operate our website and business (such as website hosting, analytics, appointment scheduling, CRM, email, payment processing, and SMS delivery providers). These vendors are permitted to use your information only to perform services on our behalf.",
+              "**Legal & Safety Requirements:** When required to comply with applicable law, court order, or valid legal process, or to protect our rights, safety, or property.",
+              "**Business Transfers:** In connection with a merger, acquisition, reorganization, or sale of business assets, in which case your information remains subject to this Privacy Policy."
+            ]
+          },
+          "All sharing categories above exclude text messaging originator opt-in data and consent, which will not be shared with third parties except aggregators and providers necessary to deliver SMS services."
+        ]
+      },
+      {
+        "id": "cookies-analytics-tracking-technologies",
+        "heading": "5. Cookies, Analytics & Tracking Technologies",
+        "blocks": [
+          "We use analytics tools to understand site traffic and improve website functionality. Embedded tools on our Site, such as our contact form, may also use cookies to work properly and remember preferences.",
+          {
+            "list": [
+              "**Third-Party Tracking:** Third-party service providers (such as analytics or embedded map/video providers) may use cookies or similar technologies to collect information about your online activities over time and across different websites when you visit our Site.",
+              "**Do Not Track (DNT) Signals:** Some web browsers transmit \"Do Not Track\" (DNT) signals. Because there is no uniform industry standard for interpreting DNT signals, our Site does not currently respond to browser DNT signals.",
+              "**Managing Cookies:** You can restrict, block, or delete cookies at any time through your browser settings. Disabling certain cookies may affect some Site features."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "data-security",
+        "heading": "6. Data Security",
+        "blocks": [
+          "We use SSL/TLS encryption to protect information transmitted through our Site and maintain reasonable administrative and technical safeguards appropriate to the size and nature of our business. However, no method of electronic transmission or storage is 100% secure, and we cannot guarantee absolute security."
+        ]
+      },
+      {
+        "id": "your-privacy-choices-california-residents",
+        "heading": "7. Your Privacy Choices & California Residents",
+        "blocks": [
+          "You may contact us at any time to request access to, correction of, or deletion of the personal information you have submitted to us, subject to legal or operational recordkeeping requirements.",
+          {
+            "list": [
+              "**Marketing Emails:** Click the \"unsubscribe\" link at the bottom of any promotional email.",
+              "**SMS Messages:** Reply **STOP** to any text message.",
+              "**California Privacy Notice:** The Blue Ladder Group does not sell personal information or share it with third parties for cross-context behavioral advertising. California residents who wish to review, update, or request deletion of personal information collected through this Site may contact us using the details below."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "children-s-privacy",
+        "heading": "8. Children's Privacy",
+        "blocks": [
+          "Our Site and services are intended for a general adult audience and are not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us so we can delete it."
+        ]
+      },
+      {
+        "id": "third-party-links",
+        "heading": "9. Third-Party Links",
+        "blocks": [
+          "Our Site may contain links to external websites or embedded third-party services. We are not responsible for the content or privacy practices of those third-party sites and encourage you to review their privacy policies."
+        ]
+      },
+      {
+        "id": "changes-to-this-privacy-policy",
+        "heading": "10. Changes to This Privacy Policy",
+        "blocks": [
+          "We may update this Privacy Policy from time to time to reflect changes in our practices or applicable law. When we make updates, we will revise the **Effective Date** at the top of this page. For material changes, we will post a prominent notice on our Site or notify you by email where appropriate."
+        ]
+      },
+      {
+        "id": "contact-us",
+        "heading": "11. Contact Us",
+        "blocks": [
+          "If you have questions about this Privacy Policy or wish to update or delete your information, please contact us:",
+          {
+            "contact": [
+              "**The Blue Ladder Group**",
+              "**Location:** California",
+              "**Phone:** [(408) 728-2287](tel:+14087282287)",
+              "**Email:** [Faith@TheBlueLadderGrp.com](mailto:Faith@TheBlueLadderGrp.com)",
+              "**Website:** [www.theblueladdergrp.com](/)"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "path": "/terms-of-service",
+    "description": "The terms for using the The Blue Ladder Group website and our text messaging program.",
+    "intro": [
+      "Welcome to [www.theblueladdergrp.com](/) (the \"Site\"), owned and operated by The Blue Ladder Group (\"we,\" \"us,\" or \"our\"). By accessing or using this Site, you agree to be bound by these Terms of Service (\"Terms\") and our Privacy Policy, available at [www.theblueladdergrp.com/privacy-policy](/privacy-policy). If you do not agree to these Terms, please do not use the Site."
+    ],
+    "sections": [
+      {
+        "id": "sms-messaging-terms-compliance",
+        "heading": "1. SMS Messaging Terms & Compliance",
+        "blocks": [
+          {
+            "list": [
+              "**Program Description:** This messaging program sends quote follow-ups, inspection and appointment confirmations, service reminders, and customer support updates to customers who have contacted The Blue Ladder Group through our Site or forms and have explicitly opted in to receive SMS notifications.",
+              "**Cancellation Instructions:** You can cancel the SMS service at any time by texting **STOP** to the number that sent you messages. Upon sending **STOP**, we will send one final confirmation message, and you will no longer receive SMS messages from us. To rejoin, sign up as you did initially.",
+              "**Help & Support:** If you experience issues with the messaging program, reply **HELP** for assistance, or contact us directly at [Faith@TheBlueLadderGrp.com](mailto:Faith@TheBlueLadderGrp.com) or [(408) 728-2287](tel:+14087282287) during regular business hours.",
+              "**Carrier Liability:** Wireless carriers are not liable for delayed or undelivered messages.",
+              "**Message & Data Rates:** Message and data rates may apply for messages sent to you from us and to us from you. Message frequency varies based on your interactions and service schedule. Contact your wireless provider for questions about your text or data plan.",
+              "**Supported Carriers:** Our SMS program works with major U.S. wireless carriers, including AT&T, T-Mobile, Verizon, and most regional carriers.",
+              "**Age Restriction:** You must be 18 years or older to participate in our SMS program.",
+              "**Privacy:** For privacy-related inquiries, please refer to our [Privacy Policy](/privacy-policy). We comply with applicable laws and regulations, including the Telephone Consumer Protection Act (TCPA) and CTIA guidelines."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "use-of-the-site",
+        "heading": "2. Use of the Site",
+        "blocks": [
+          "You may use this Site solely for your personal or internal business purposes in evaluating, inquiring about, or requesting our products and services. You agree not to:",
+          {
+            "list": [
+              "Use the Site for any unlawful purpose or in violation of any applicable local, state, or federal law.",
+              "Attempt to gain unauthorized access to our systems, interfere with the Site's operation, or introduce viruses or malicious code.",
+              "Scrape, copy, or harvest data from the Site using automated tools without our prior written permission."
+            ]
+          },
+          "We reserve the right to restrict, suspend, or terminate your access to the Site at any time, without notice, if we believe you have violated these Terms."
+        ]
+      },
+      {
+        "id": "quotes-pricing-service-availability",
+        "heading": "3. Quotes, Pricing & Service Availability",
+        "blocks": [
+          "All product descriptions, service details, and pricing displayed on the Site are provided for general informational purposes only and are subject to change without notice. Submitting a contact form, quote request, or appointment inquiry through the Site does not create a binding contract or guarantee availability. All services and sales are governed by the final written estimate, invoice, or service agreement provided by The Blue Ladder Group."
+        ]
+      },
+      {
+        "id": "intellectual-property-rights",
+        "heading": "4. Intellectual Property Rights",
+        "blocks": [
+          "All content on this Site—including text, graphics, logos, images, and layout—is the property of The Blue Ladder Group or its licensors and is protected by copyright, trademark, and other intellectual property laws. Third-party manufacturer names, logos, and product images remain the property of their respective owners.",
+          "You may view, download, or print individual pages from the Site for your personal or internal business reference, provided you do not remove any copyright or proprietary notices. You may not otherwise reproduce, modify, distribute, or commercially exploit any material from the Site without our prior written consent."
+        ]
+      },
+      {
+        "id": "reviews-voluntary-feedback",
+        "heading": "5. Reviews & Voluntary Feedback",
+        "blocks": [
+          "If you voluntarily submit a public review, testimonial, or general feedback to us for publication, you grant The Blue Ladder Group a non-exclusive, royalty-free license to display and use that feedback in our marketing and on our Site. Note: This does not apply to private inquiries, project specifications, or personal information submitted through our contact or quote forms, which are governed by our Privacy Policy."
+        ]
+      },
+      {
+        "id": "third-party-links-services",
+        "heading": "6. Third-Party Links & Services",
+        "blocks": [
+          "Our Site may contain links to third-party websites or embedded tools (such as maps, scheduling widgets, or payment portals). We do not control or endorse these third-party sites and are not responsible for their content, accuracy, or privacy practices. Your dealings with any third-party vendor are solely between you and that third party."
+        ]
+      },
+      {
+        "id": "website-accessibility",
+        "heading": "7. Website Accessibility",
+        "blocks": [
+          "The Blue Ladder Group is committed to making our website accessible to all visitors. If you experience any difficulty accessing content or using any feature on this Site, please call us at [(408) 728-2287](tel:+14087282287) or email [Faith@TheBlueLadderGrp.com](mailto:Faith@TheBlueLadderGrp.com), and we will be happy to assist you directly."
+        ]
+      },
+      {
+        "id": "disclaimer-of-warranties",
+        "heading": "8. Disclaimer of Warranties",
+        "blocks": [
+          "This Site and all information, content, and materials made available through it are provided on an **\"as is\"** and **\"as available\"** basis without warranties of any kind, either express or implied. To the fullest extent permitted by applicable law, The Blue Ladder Group disclaims all warranties, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement."
+        ]
+      },
+      {
+        "id": "limitation-of-liability",
+        "heading": "9. Limitation of Liability",
+        "blocks": [
+          "To the fullest extent permitted by applicable law, The Blue Ladder Group, its owners, officers, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of (or inability to use) this Site. In no event shall our total liability to you for any claim arising out of your use of the Site exceed the amount you paid to us through the Site in the twelve (12) months preceding the claim, or one hundred dollars ($100), whichever is greater."
+        ]
+      },
+      {
+        "id": "indemnification",
+        "heading": "10. Indemnification",
+        "blocks": [
+          "You agree to indemnify and hold harmless The Blue Ladder Group, its affiliates, officers, directors, employees, and agents from any claims, damages, liabilities, costs, and expenses (including reasonable attorneys' fees) arising out of your violation of these Terms or your misuse of the Site."
+        ]
+      },
+      {
+        "id": "governing-law-venue",
+        "heading": "11. Governing Law & Venue",
+        "blocks": [
+          "These Terms are governed by and construed in accordance with the laws of the State of California, without regard to its conflict-of-law principles. Any legal action or proceeding arising out of or relating to these Terms or your use of the Site shall be brought exclusively in the state or federal courts located in the State of California (or in small claims court, where eligible)."
+        ]
+      },
+      {
+        "id": "california-consumer-notice",
+        "heading": "12. California Consumer Notice",
+        "blocks": [
+          "Under California Civil Code Section 1789.3, California residents are entitled to the following consumer rights notice: If you have a question or complaint regarding the Site, please contact us using the information below. You may also contact the Complaint Assistance Unit of the Division of Consumer Services of the California Department of Consumer Affairs in writing at 1625 North Market Blvd., Suite N 112, Sacramento, CA 95834, or by telephone at (800) 952-5210."
+        ]
+      },
+      {
+        "id": "changes-to-these-terms",
+        "heading": "13. Changes to These Terms",
+        "blocks": [
+          "We may update these Terms from time to time. When we do, we will post the revised version on this page and update the **Effective Date** at the top. Your continued use of the Site after changes are posted constitutes your acceptance of the updated Terms."
+        ]
+      },
+      {
+        "id": "contact-us",
+        "heading": "14. Contact Us",
+        "blocks": [
+          "If you have any questions regarding these Terms of Service, please contact us:",
+          {
+            "contact": [
+              "**The Blue Ladder Group**",
+              "**Location:** California",
+              "**Phone:** [(408) 728-2287](tel:+14087282287)",
+              "**Email:** [Faith@TheBlueLadderGrp.com](mailto:Faith@TheBlueLadderGrp.com)",
+              "**Website:** [www.theblueladdergrp.com](/)"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
