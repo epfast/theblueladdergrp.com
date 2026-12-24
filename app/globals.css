@@ -180,3 +180,62 @@
 .blog-content hr {
   @apply border-border my-12;
 }
+
+/* The embedded GoHighLevel contact form. Its height is reserved for every width, so the
+   page does not jump while it loads and the form never needs a scrollbar. If a field or
+   the consent text changes, measure the form again and update these heights. */
+.ghl-form {
+  container-type: inline-size;
+}
+
+.ghl-form-frame {
+  height: 675px;
+}
+
+@container (min-width: 272px) {
+  .ghl-form-frame {
+    height: 655px;
+  }
+}
+
+@container (min-width: 296px) {
+  .ghl-form-frame {
+    height: 635px;
+  }
+}
+
+@container (min-width: 336px) {
+  .ghl-form-frame {
+    height: 615px;
+  }
+}
+
+@container (min-width: 372px) {
+  .ghl-form-frame {
+    height: 595px;
+  }
+}
+
+@container (min-width: 436px) {
+  .ghl-form-frame {
+    height: 575px;
+  }
+}
+
+@container (min-width: 492px) {
+  .ghl-form-frame {
+    height: 555px;
+  }
+}
+
+@container (min-width: 616px) {
+  .ghl-form-frame {
+    height: 535px;
+  }
+}
+
+@container (min-width: 792px) {
+  .ghl-form-frame {
+    height: 515px;
+  }
+}

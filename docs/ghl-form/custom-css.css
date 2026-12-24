@@ -12,3 +12,11 @@ html, body, #_builder-form { background: transparent !important; }
 #_builder-form#_builder-form .email-input:focus-within { border-color: #d5ecd9 !important; box-shadow: 0 0 0 1px #1f4d2c !important; }
 #_builder-form#_builder-form .email-input-wrapper { position: static !important; }
 #_builder-form#_builder-form .email-input .form-control { position: absolute !important; top: 0 !important; left: -32px !important; width: calc(100% + 32px) !important; height: 34px !important; min-height: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+/* Text message consent. */
+#_builder-form#_builder-form .terms-and-conditions, #_builder-form#_builder-form .terms-and-conditions .checkbox-container { margin: 0 !important; padding: 0 !important; }
+#_builder-form#_builder-form .terms-and-conditions .checkbox-container { display: flex !important; align-items: flex-start !important; gap: 10px !important; }
+#_builder-form#_builder-form .terms-and-conditions input[type="checkbox"] { flex: none !important; width: 18px !important; height: 18px !important; min-height: 0 !important; margin: 1px 0 0 !important; padding: 0 !important; accent-color: #14532d; cursor: pointer; }
+#_builder-form#_builder-form .terms-and-conditions label { flex: 1 1 0 !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; cursor: pointer; }
+#_builder-form#_builder-form .terms-and-conditions label, #_builder-form#_builder-form .terms-and-conditions label * { color: #374151 !important; font-family: inherit !important; font-size: 13px !important; font-weight: 400 !important; line-height: 20px !important; letter-spacing: normal !important; text-align: left !important; text-transform: none !important; }
+#_builder-form#_builder-form .terms-and-conditions label p { margin: 0 !important; }
+#_builder-form#_builder-form .terms-and-conditions label a { text-decoration: underline !important; }
